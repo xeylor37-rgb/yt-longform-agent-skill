@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "yt-longform/beat_manifest.schema.json",
+  "title": "Beat manifest",
+  "description": "Sections, beats and the production record of every beat, so one beat can be rebuilt without touching finished ones.",
+  "type": "object",
+  "required": ["schema_version", "sections", "beats", "production"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"enum": ["3.1"]},
+    "sections": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "title"], "additionalProperties": false,
+        "properties": {"id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"}, "title": {"type": "string", "minLength": 1}}
+      }
+    },
+    "beats": {"type": "array", "minItems": 1, "items": {"$ref": "beat.schema.json"}},
+    "production": {"type": "object", "additionalProperties": {"$ref": "#/$defs/record"}}
+  },
+  "$defs": {
+    "status": {"enum": ["planned", "in_progress", "produced", "approved", "needs_regen", "failed"]},
+    "qc": {"enum": ["pass", "fail", "not_run"]},
+    "stage": {
+      "type": "object", "required": ["status", "outputs"], "additionalProperties": false,
+      "properties": {
+        "status": {"$ref": "#/$defs/status"},
+        "outputs": {"type": "array", "items": {"type": "string"}},
+        "note": {"type": "string"}
+      }
+    },
+    "record": {
+      "type": "object", "required": ["inputs_sha256", "revision", "stages", "qc"], "additionalProperties": false,
+      "properties": {
+        "inputs_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$",
+                          "description": "Hash of the beat definition its current assets were built from (scripts/beat_regen.py stamp)."},
+        "revision": {"type": "integer", "minimum": 0},
+        "stages": {
+          "type": "object", "required": ["visual", "animation", "captions", "sound"], "additionalProperties": false,
+          "properties": {
+            "visual": {"$ref": "#/$defs/stage"}, "animation": {"$ref": "#/$defs/stage"},
+            "captions": {"$ref": "#/$defs/stage"}, "sound": {"$ref": "#/$defs/stage"}
+          }
+        },
+        "qc": {
+          "type": "object",
+          "required": ["identity", "palette", "environment", "drift", "text", "historical", "unwanted_changes"],
+          "additionalProperties": false,
+          "properties": {
+            "identity": {"$ref": "#/$defs/qc"}, "palette": {"$ref": "#/$defs/qc"}, "environment": {"$ref": "#/$defs/qc"},
+            "drift": {"$ref": "#/$defs/qc"}, "text": {"$ref": "#/$defs/qc"}, "historical": {"$ref": "#/$defs/qc"},
+            "unwanted_changes": {"$ref": "#/$defs/qc"}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_doc": "EXAMPLE DATA: synthetic timings for a 26-second narration that is not bundled. It shows the format; it is not a real production.",
+  "schema_version": "3.1",
+  "applies_to": "film",
+  "identity": "Cinematic historical documentary: warm, lamp-lit 3D sets of early-first-millennium India rendered in code, with the SEX DIARY 2D cast acting inside them. Calm, scholarly, never sensational.",
+  "palette": {
+    "colors": [
+      {
+        "name": "lamp amber",
+        "hex": "#D6971B",
+        "role": "key light, highlights, gold detail"
+      },
+      {
+        "name": "laterite red",
+        "hex": "#9C3B22",
+        "role": "architecture, warm shadows"
+      },
+      {
+        "name": "palm-leaf cream",
+        "hex": "#EDE3CC",
+        "role": "manuscripts, caption plates"
+      },
+      {
+        "name": "night indigo",
+        "hex": "#1E2440",
+        "role": "shadow fill, night sky"
+      },
+      {
+        "name": "ink",
+        "hex": "#1B1512",
+        "role": "outlines, type"
+      }
+    ],
+    "rules": "Warm key against cool fill. One grade per set and time of day; no neon, no pure white, no saturated green."
+  },
+  "lighting": "Motivated sources only: dawn sun, oil lamps, window shafts. Soft contact shadows under every character; shadow direction follows the key light.",
+  "environment_treatment": "Procedural 3D architecture (jali screens, columns, courtyards) with CC0 PBR materials, light dust and atmospheric depth. Sets are researched per period.",
+  "materials": "Weathered stone, lime plaster, teak, cotton and silk textiles, palm-leaf manuscripts, brass lamps. Matte, never glossy.",
+  "camera_language": "Slow motivated moves: push-in for a reveal, lateral track to follow a walk, crane to establish a set. Hold still on dense information. Elevation within about ±35 degrees for the 2D cast.",
+  "character_integration": "Characters come only from character_system/ and the design bible: 1.25 m scale, feet on the floor, key-light shading, occluders. The Narrator never wears headphones.",
+  "historical_treatment": "Honesty overlays on screen (DOCUMENTED SOURCE, HISTORICAL RECONSTRUCTION, ARTISTIC RECONSTRUCTION — NOT A PORTRAIT). Uncertain dates are qualified in narration and on screen.",
+  "typography_captions": "Burned captions from the verified SRT, inside title-safe, unchanged words. The channel's caption style applies; this file does not redefine it.",
+  "exclusions": [
+    "headphones, headsets or head microphones on any character",
+    "the style panel's wide-brimmed hat",
+    "sexualised imagery or sound",
+    "photoreal portraits presented as real historical people",
+    "anachronistic objects (paper books, chairs with backs in early scenes, modern glass)",
+    "the thumbnail's composition or typography as the film's look",
+    "AI-generated character variants or redesigns"
+  ]
+}

@@ -1,0 +1,500 @@
+{
+  "_doc": "EXAMPLE DATA: synthetic timings for a 26-second narration that is not bundled. It shows the format; it is not a real production.",
+  "schema_version": "3.1",
+  "sections": [
+    {
+      "id": "S01",
+      "title": "Cold open: the reputation"
+    },
+    {
+      "id": "S02",
+      "title": "Context: the compiler"
+    }
+  ],
+  "beats": [
+    {
+      "characters": [],
+      "sound": {
+        "ambience": "birds and light wind",
+        "bgm": "enter",
+        "sfx": []
+      },
+      "captions": {
+        "mode": "none",
+        "on_screen_text": "SEX DIARY"
+      },
+      "transition": {
+        "type": "dissolve",
+        "duration_ms": 500
+      },
+      "evidence": [],
+      "honesty": "none",
+      "id": "B001",
+      "section_id": "S01",
+      "kind": "visual_only",
+      "arc_role": "cold_open",
+      "narration_text": "",
+      "hold_ms": 2000,
+      "purpose": "Open on the world of the film before a word is spoken.",
+      "key_information": "Setting: an early Indian courtyard at dawn.",
+      "visual_concept": "Slow crane down into the empty courtyard at dawn as the title appears.",
+      "focal_point": "the title, then the courtyard gate",
+      "environment": "courtyard_dawn",
+      "camera": "crane down, wide",
+      "motion": "dust drifts in the sun shafts",
+      "continuity": {
+        "why": "establishes place and tone",
+        "viewer_learns": "where the story is set",
+        "from_previous": "film start",
+        "question_for_next": "what is this place about?",
+        "adds_information": true
+      }
+    },
+    {
+      "characters": [
+        {
+          "id": "narrator",
+          "pose": "explain",
+          "expression": "explaining",
+          "cue": "A002",
+          "speaking": true
+        }
+      ],
+      "sound": {
+        "ambience": "",
+        "bgm": "continue",
+        "sfx": []
+      },
+      "captions": {
+        "mode": "narration"
+      },
+      "transition": {
+        "type": "cut",
+        "duration_ms": 0
+      },
+      "evidence": [],
+      "honesty": "ILLUSTRATIVE FIGURE — NOT A PORTRAIT",
+      "id": "B002",
+      "section_id": "S01",
+      "kind": "narration",
+      "arc_role": "cold_open",
+      "narration_text": "Most people know the Kama Sutra by its reputation. Very few know that most of it is not about sex at all.",
+      "alignment_segments": [
+        "A001",
+        "A002"
+      ],
+      "purpose": "Hook: overturn the viewer's assumption in two sentences.",
+      "key_information": "Most of the Kama Sutra is not about sex.",
+      "visual_concept": "The Narrator walks into the courtyard and turns to camera on 'not about sex'.",
+      "focal_point": "the Narrator's face",
+      "environment": "courtyard_dawn",
+      "camera": "medium, slow push-in",
+      "motion": "narrator walks, then stops",
+      "continuity": {
+        "why": "the hook",
+        "viewer_learns": "the book is broader than its reputation",
+        "from_previous": "the courtyard reveal",
+        "question_for_next": "then what is it about?",
+        "adds_information": true
+      }
+    },
+    {
+      "characters": [
+        {
+          "id": "courtesan",
+          "pose": "present",
+          "expression": "smiling",
+          "cue": "A003"
+        }
+      ],
+      "sound": {
+        "ambience": "",
+        "bgm": "continue",
+        "sfx": []
+      },
+      "captions": {
+        "mode": "narration"
+      },
+      "transition": {
+        "type": "cut",
+        "duration_ms": 0
+      },
+      "evidence": [
+        {
+          "claim": "The text covers far more than sex: society, the household, the arts, conduct.",
+          "source": "Doniger & Kakar (trans.), Vatsyayana Kamasutra, Oxford World's Classics, 2002, introduction"
+        }
+      ],
+      "honesty": "ILLUSTRATIVE FIGURE — NOT A PORTRAIT",
+      "id": "B003",
+      "section_id": "S01",
+      "kind": "narration",
+      "arc_role": "escalation",
+      "narration_text": "It is a guide to living well: friendship, money, the household, the arts and the craft of conversation.",
+      "alignment_segments": [
+        "A003"
+      ],
+      "purpose": "Answer the hook's first question with concrete subjects.",
+      "key_information": "Its subjects include friendship, money, the household, the arts and conversation.",
+      "visual_concept": "The Courtesan presents a palm-leaf book in a palace court; the subjects appear as small labelled insets.",
+      "focal_point": "the book in the Courtesan's hands",
+      "environment": "palace_court_day",
+      "camera": "medium wide, lateral track",
+      "motion": "insets appear one by one on each subject",
+      "continuity": {
+        "why": "turns the hook into substance",
+        "viewer_learns": "what the book actually covers",
+        "from_previous": "answers 'what is it about?'",
+        "question_for_next": "who wrote such a book?",
+        "adds_information": true
+      }
+    },
+    {
+      "characters": [
+        {
+          "id": "vatsyayana",
+          "pose": "write",
+          "expression": "serious"
+        },
+        {
+          "id": "student",
+          "pose": "listen_stand",
+          "expression": "curious"
+        }
+      ],
+      "sound": {
+        "ambience": "oil-lamp hiss, room tone",
+        "bgm": "change",
+        "sfx": [
+          {
+            "id": "SFX01",
+            "event": "lamp flame flutter",
+            "trigger": "the oil lamp on the desk flares as the shot opens",
+            "cue": "visual_start",
+            "offset_ms": 200
+          }
+        ]
+      },
+      "captions": {
+        "mode": "narration"
+      },
+      "transition": {
+        "type": "dip_to_black",
+        "duration_ms": 600
+      },
+      "evidence": [],
+      "honesty": "ARTISTIC RECONSTRUCTION — NOT A PORTRAIT",
+      "id": "B004",
+      "section_id": "S02",
+      "kind": "narration",
+      "arc_role": "context_turn",
+      "narration_text": "To understand why, you have to meet the man who compiled it.",
+      "alignment_segments": [
+        "A004"
+      ],
+      "purpose": "The turn to context: introduce the compiler.",
+      "key_information": "The text had a compiler.",
+      "visual_concept": "Lamp-lit room: Vātsyāyana writing at a low desk, the Student listening.",
+      "focal_point": "Vātsyāyana's hand on the palm leaf",
+      "environment": "scholar_room_lamp",
+      "camera": "slow push-in",
+      "motion": "lamp flame flickers; the Student leans in",
+      "continuity": {
+        "why": "moves from what to who",
+        "viewer_learns": "a person compiled the text",
+        "from_previous": "'who wrote such a book?'",
+        "question_for_next": "who was he?",
+        "adds_information": true
+      }
+    },
+    {
+      "characters": [],
+      "sound": {
+        "ambience": "oil-lamp hiss, room tone",
+        "bgm": "continue",
+        "sfx": []
+      },
+      "captions": {
+        "mode": "none"
+      },
+      "transition": {
+        "type": "cut",
+        "duration_ms": 0
+      },
+      "evidence": [],
+      "honesty": "ARTISTIC RECONSTRUCTION — NOT A PORTRAIT",
+      "id": "B005",
+      "section_id": "S02",
+      "kind": "visual_only",
+      "narration_text": "",
+      "hold_ms": 800,
+      "purpose": "A breath on the compiler before his name is spoken.",
+      "key_information": "The reconstruction label is read.",
+      "visual_concept": "Close-up insert of the palm leaf and stylus, with the honesty overlay.",
+      "focal_point": "the stylus point",
+      "environment": "scholar_room_lamp",
+      "camera": "insert, static",
+      "motion": "the stylus completes one stroke",
+      "continuity": {
+        "why": "lets the label register in the natural pause",
+        "viewer_learns": "this is a reconstruction, not a portrait",
+        "from_previous": "the compiler is introduced",
+        "question_for_next": "his name",
+        "adds_information": true
+      }
+    },
+    {
+      "characters": [
+        {
+          "id": "vatsyayana",
+          "pose": "teach",
+          "expression": "explaining",
+          "cue": "A006"
+        },
+        {
+          "id": "student",
+          "pose": "listen_stand",
+          "expression": "surprised",
+          "cue": "A006"
+        }
+      ],
+      "sound": {
+        "ambience": "oil-lamp hiss, room tone",
+        "bgm": "continue",
+        "sfx": [
+          {
+            "id": "SFX02",
+            "event": "palm-leaf page turn",
+            "trigger": "Vātsyāyana turns a leaf as he cites earlier authors",
+            "cue": "A006"
+          }
+        ]
+      },
+      "captions": {
+        "mode": "narration"
+      },
+      "transition": {
+        "type": "cut",
+        "duration_ms": 0
+      },
+      "evidence": [
+        {
+          "claim": "Vātsyāyana says he condensed the work of earlier authorities.",
+          "source": "Doniger & Kakar (trans.), Vatsyayana Kamasutra, Oxford World's Classics, 2002, book 1"
+        }
+      ],
+      "honesty": "ARTISTIC RECONSTRUCTION — NOT A PORTRAIT",
+      "id": "B006",
+      "section_id": "S02",
+      "kind": "narration",
+      "arc_role": "explanation",
+      "narration_text": "His name was Vātsyāyana, and he was not the first to write on the subject. He says so himself.",
+      "alignment_segments": [
+        "A005",
+        "A006"
+      ],
+      "purpose": "Name the compiler and open the question of his sources.",
+      "key_information": "Vātsyāyana names earlier authorities he drew on.",
+      "visual_concept": "Vātsyāyana turns a leaf and gestures to a stack of older manuscripts.",
+      "focal_point": "the stack of older manuscripts",
+      "environment": "scholar_room_lamp",
+      "camera": "medium, hold",
+      "motion": "the leaf turns on 'He says so himself'",
+      "continuity": {
+        "why": "names the compiler and plants the sources question",
+        "viewer_learns": "the book compiles older teaching",
+        "from_previous": "'who was he?'",
+        "question_for_next": "who were those earlier writers?",
+        "adds_information": true
+      }
+    }
+  ],
+  "production": {
+    "B001": {
+      "inputs_sha256": null,
+      "revision": 0,
+      "stages": {
+        "visual": {
+          "status": "planned",
+          "outputs": []
+        },
+        "animation": {
+          "status": "planned",
+          "outputs": []
+        },
+        "captions": {
+          "status": "planned",
+          "outputs": []
+        },
+        "sound": {
+          "status": "planned",
+          "outputs": []
+        }
+      },
+      "qc": {
+        "identity": "not_run",
+        "palette": "not_run",
+        "environment": "not_run",
+        "drift": "not_run",
+        "text": "not_run",
+        "historical": "not_run",
+        "unwanted_changes": "not_run"
+      }
+    },
+    "B002": {
+      "inputs_sha256": null,
+      "revision": 0,
+      "stages": {
+        "visual": {
+          "status": "planned",
+          "outputs": []
+        },
+        "animation": {
+          "status": "planned",
+          "outputs": []
+        },
+        "captions": {
+          "status": "planned",
+          "outputs": []
+        },
+        "sound": {
+          "status": "planned",
+          "outputs": []
+        }
+      },
+      "qc": {
+        "identity": "not_run",
+        "palette": "not_run",
+        "environment": "not_run",
+        "drift": "not_run",
+        "text": "not_run",
+        "historical": "not_run",
+        "unwanted_changes": "not_run"
+      }
+    },
+    "B003": {
+      "inputs_sha256": null,
+      "revision": 0,
+      "stages": {
+        "visual": {
+          "status": "planned",
+          "outputs": []
+        },
+        "animation": {
+          "status": "planned",
+          "outputs": []
+        },
+        "captions": {
+          "status": "planned",
+          "outputs": []
+        },
+        "sound": {
+          "status": "planned",
+          "outputs": []
+        }
+      },
+      "qc": {
+        "identity": "not_run",
+        "palette": "not_run",
+        "environment": "not_run",
+        "drift": "not_run",
+        "text": "not_run",
+        "historical": "not_run",
+        "unwanted_changes": "not_run"
+      }
+    },
+    "B004": {
+      "inputs_sha256": null,
+      "revision": 0,
+      "stages": {
+        "visual": {
+          "status": "planned",
+          "outputs": []
+        },
+        "animation": {
+          "status": "planned",
+          "outputs": []
+        },
+        "captions": {
+          "status": "planned",
+          "outputs": []
+        },
+        "sound": {
+          "status": "planned",
+          "outputs": []
+        }
+      },
+      "qc": {
+        "identity": "not_run",
+        "palette": "not_run",
+        "environment": "not_run",
+        "drift": "not_run",
+        "text": "not_run",
+        "historical": "not_run",
+        "unwanted_changes": "not_run"
+      }
+    },
+    "B005": {
+      "inputs_sha256": null,
+      "revision": 0,
+      "stages": {
+        "visual": {
+          "status": "planned",
+          "outputs": []
+        },
+        "animation": {
+          "status": "planned",
+          "outputs": []
+        },
+        "captions": {
+          "status": "planned",
+          "outputs": []
+        },
+        "sound": {
+          "status": "planned",
+          "outputs": []
+        }
+      },
+      "qc": {
+        "identity": "not_run",
+        "palette": "not_run",
+        "environment": "not_run",
+        "drift": "not_run",
+        "text": "not_run",
+        "historical": "not_run",
+        "unwanted_changes": "not_run"
+      }
+    },
+    "B006": {
+      "inputs_sha256": null,
+      "revision": 0,
+      "stages": {
+        "visual": {
+          "status": "planned",
+          "outputs": []
+        },
+        "animation": {
+          "status": "planned",
+          "outputs": []
+        },
+        "captions": {
+          "status": "planned",
+          "outputs": []
+        },
+        "sound": {
+          "status": "planned",
+          "outputs": []
+        }
+      },
+      "qc": {
+        "identity": "not_run",
+        "palette": "not_run",
+        "environment": "not_run",
+        "drift": "not_run",
+        "text": "not_run",
+        "historical": "not_run",
+        "unwanted_changes": "not_run"
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "_doc": "EXAMPLE DATA: synthetic timings for a 26-second narration that is not bundled. It shows the format; it is not a real production. Status is 'proposed': no owner approval is recorded, so the render gate correctly fails.",
+  "schema_version": "3.1",
+  "status": "proposed",
+  "approval": {
+    "decision": "none",
+    "by": "none",
+    "at": null,
+    "note": "awaiting owner review"
+  },
+  "frozen_style_sha256": null,
+  "anchors": [
+    {
+      "id": "primary",
+      "level": "primary",
+      "parent": null,
+      "applies_to": {
+        "sections": [
+          "S01",
+          "S02"
+        ]
+      },
+      "image": null,
+      "source": "planned",
+      "description": "Master frame: the dawn courtyard wide shot with the Narrator, establishing palette, light and scale.",
+      "checks": {
+        "identity": "not_run",
+        "palette": "not_run",
+        "environment": "not_run",
+        "drift": "not_run",
+        "text": "not_run",
+        "historical": "not_run",
+        "unwanted_changes": "not_run"
+      }
+    },
+    {
+      "id": "env_courtyard",
+      "level": "environment",
+      "parent": "primary",
+      "applies_to": {
+        "environments": [
+          "courtyard_dawn"
+        ]
+      },
+      "image": null,
+      "source": "planned",
+      "description": "Courtyard at dawn: low warm sun from frame left, long soft shadows, dust in the light.",
+      "checks": {
+        "identity": "not_run",
+        "palette": "not_run",
+        "environment": "not_run",
+        "drift": "not_run",
+        "text": "not_run",
+        "historical": "not_run",
+        "unwanted_changes": "not_run"
+      }
+    },
+    {
+      "id": "env_scholar_room",
+      "level": "environment",
+      "parent": "primary",
+      "applies_to": {
+        "environments": [
+          "scholar_room_lamp"
+        ]
+      },
+      "image": null,
+      "source": "planned",
+      "description": "Scholar's room by oil lamp: amber key from the desk lamp, indigo fill from the window.",
+      "checks": {
+        "identity": "not_run",
+        "palette": "not_run",
+        "environment": "not_run",
+        "drift": "not_run",
+        "text": "not_run",
+        "historical": "not_run",
+        "unwanted_changes": "not_run"
+      }
+    },
+    {
+      "id": "env_palace_court",
+      "level": "environment",
+      "parent": "primary",
+      "applies_to": {
+        "environments": [
+          "palace_court_day"
+        ]
+      },
+      "image": null,
+      "source": "planned",
+      "description": "Palace court by day: bright overhead light through a colonnade, laterite and cream stone.",
+      "checks": {
+        "identity": "not_run",
+        "palette": "not_run",
+        "environment": "not_run",
+        "drift": "not_run",
+        "text": "not_run",
+        "historical": "not_run",
+        "unwanted_changes": "not_run"
+      }
+    },
+    {
+      "id": "cast_sheet",
+      "level": "character",
+      "parent": "primary",
+      "applies_to": {
+        "characters": [
+          "narrator",
+          "vatsyayana",
+          "student",
+          "courtesan"
+        ]
+      },
+      "image": "skill:assets/character_reference/sex_diary_character_sheet_v1_headphone_free.png",
+      "sha256": "7d62db31dcb7003dfae9744f9d483449062fb4f700f639092b555cff12dad85a",
+      "source": "approved_reference",
+      "description": "The approved headphone-free SEX DIARY character sheet; the rig draws every figure from cast.js.",
+      "checks": {
+        "identity": "pass",
+        "palette": "pass",
+        "environment": "pass",
+        "drift": "pass",
+        "text": "pass",
+        "historical": "pass",
+        "unwanted_changes": "pass"
+      }
+    },
+    {
+      "id": "scene_vatsyayana_desk",
+      "level": "scene",
+      "parent": "env_scholar_room",
+      "applies_to": {
+        "beats": [
+          "B004",
+          "B006"
+        ]
+      },
+      "image": null,
+      "source": "planned",
+      "description": "Medium shot of Vātsyāyana writing at the low desk, the Student listening at frame right.",
+      "checks": {
+        "identity": "not_run",
+        "palette": "not_run",
+        "environment": "not_run",
+        "drift": "not_run",
+        "text": "not_run",
+        "historical": "not_run",
+        "unwanted_changes": "not_run"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# render outputs, caches and media never belong in this repository
+out/
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.m4a
+*.flac
+.env
+.yt-longform-install.json

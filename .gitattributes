@@ -1,0 +1,2 @@
+# keep exact bytes so SHA256_MANIFEST.txt stays valid on every checkout
+* -text

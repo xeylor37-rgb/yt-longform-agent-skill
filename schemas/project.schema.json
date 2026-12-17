@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "yt-longform/project.schema.json",
+  "title": "yt-longform production project (3.1 and 3.2)",
+  "description": "Marks a film folder as a yt-longform project and names its original narration. A folder without this file is a 3.0 project and stays valid. 3.2 adds the asset-first production fields; a 3.1 file without them stays valid.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "title",
+    "fps",
+    "resolution",
+    "features",
+    "narration"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120
+    },
+    "resolution": {
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "features": {
+      "description": "Each layer can be switched off for projects that do not need it. asset_first and fast_first_output are 3.2 layers; absent means off (a 3.1 project).",
+      "type": "object",
+      "required": [
+        "visual_anchor",
+        "beats",
+        "vo_first_timeline"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "visual_anchor": {
+          "type": "boolean"
+        },
+        "beats": {
+          "type": "boolean"
+        },
+        "vo_first_timeline": {
+          "type": "boolean"
+        },
+        "asset_first": {
+          "type": "boolean"
+        },
+        "fast_first_output": {
+          "type": "boolean"
+        }
+      }
+    },
+    "narration": {
+      "type": "object",
+      "required": [
+        "policy",
+        "files"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "policy": {
+          "enum": [
+            "original_only"
+          ],
+          "description": "Only the owner's original recording or the narrator source the owner explicitly selected. Never generated, cloned or substituted."
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "path",
+              "source"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "source": {
+                "enum": [
+                  "original_recording",
+                  "owner_selected_narrator_source"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "head_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tail_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "captions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_chars": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 200
+        }
+      }
+    },
+    "episode": {
+      "type": "object",
+      "required": [
+        "series",
+        "number",
+        "slug"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "series": {
+          "type": "string",
+          "minLength": 1
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        }
+      }
+    },
+    "production": {
+      "description": "3.2 production mode (references/ASSET_FIRST_PRODUCTION.md).",
+      "type": "object",
+      "required": [
+        "mode",
+        "fast_first_output_mode",
+        "custom_3d_policy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "asset_first",
+            "custom_environment"
+          ],
+          "description": "asset_first is the default: existing licensed assets first, custom builds only where they are needed."
+        },
+        "fast_first_output_mode": {
+          "enum": [
+            "50X",
+            "off"
+          ],
+          "description": "50X: a complete low-cost first-pass preview of the whole film before any final polish."
+        },
+        "custom_3d_policy": {
+          "enum": [
+            "only_when_necessary",
+            "allowed"
+          ]
+        }
+      }
+    },
+    "asset_policy": {
+      "type": "object",
+      "required": [
+        "allow_share_alike"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "allow_share_alike": {
+          "type": "boolean",
+          "description": "The owner's decision to accept CC BY-SA assets. Off by default."
+        },
+        "providers": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "commons",
+              "openverse",
+              "polyhaven",
+              "local"
+            ]
+          }
+        },
+        "max_download_mb": {
+          "type": "number",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

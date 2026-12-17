@@ -1,0 +1,34 @@
+{
+  "_doc": "EXAMPLE: visual_source values for the beats of examples/production_project_example (add each to its beat in production/beat_manifest.json).",
+  "B001": {
+    "type": "title_card"
+  },
+  "B002": {
+    "type": "asset",
+    "assets": [
+      "temple_carving_jaisalmer"
+    ]
+  },
+  "B003": {
+    "type": "asset_with_characters",
+    "assets": [
+      "temple_carving_jaisalmer"
+    ]
+  },
+  "B004": {
+    "type": "characters"
+  },
+  "B005": {
+    "type": "custom_3d",
+    "assets": [
+      "sandstone_blocks"
+    ],
+    "custom_3d_justification": "No surviving image shows the reconstructed courtyard plan; it is built in 3D from the plan, dressed with the CC0 sandstone texture."
+  },
+  "B006": {
+    "type": "asset_with_characters",
+    "assets": [
+      "temple_carving_jaisalmer"
+    ]
+  }
+}

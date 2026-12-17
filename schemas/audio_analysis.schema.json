@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "yt-longform/audio_analysis.schema.json",
+  "title": "Original narration analysis",
+  "description": "Measurements of the untouched original narration (scripts/analyze_narration.py).",
+  "type": "object",
+  "required": ["schema_version", "files"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"enum": ["3.1"]},
+    "files": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "sha256", "size_bytes", "container", "codec", "duration_ms", "sample_rate", "channels",
+                     "integrated_lufs", "true_peak_dbtp", "peak_dbfs", "silences", "speech_regions", "speech_detection", "unchanged_after_analysis"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+          "path": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "size_bytes": {"type": "integer", "minimum": 1},
+          "container": {"type": "string"},
+          "codec": {"type": "string"},
+          "duration_ms": {"type": "integer", "minimum": 1},
+          "sample_rate": {"type": "integer", "minimum": 1},
+          "channels": {"type": "integer", "minimum": 1},
+          "bit_depth": {"type": ["integer", "null"]},
+          "integrated_lufs": {"type": ["number", "null"]},
+          "loudness_range_lu": {"type": ["number", "null"]},
+          "true_peak_dbtp": {"type": ["number", "null"]},
+          "peak_dbfs": {"type": ["number", "null"]},
+          "silences": {"type": "array", "items": {"$ref": "#/$defs/span"}},
+          "speech_regions": {"type": "array", "items": {"$ref": "#/$defs/span"}},
+          "speech_detection": {"type": "string", "description": "How speech regions were found, e.g. 'complement of ffmpeg silencedetect (-40 dB, 0.35 s)'."},
+          "unchanged_after_analysis": {"type": "boolean"}
+        }
+      }
+    },
+    "tools": {"type": "object", "additionalProperties": {"type": "string"}},
+    "analysed_at": {"type": "string"}
+  },
+  "$defs": {
+    "span": {
+      "type": "object", "required": ["start_ms", "end_ms"], "additionalProperties": false,
+      "properties": {"start_ms": {"type": "integer", "minimum": 0}, "end_ms": {"type": "integer", "minimum": 0}}
+    }
+  }
+}

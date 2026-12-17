@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "yt-longform/visual_style.schema.json",
+  "title": "Project visual style definition",
+  "description": "The film's visual design definition, written once per documentary. It is the top of the visual reference hierarchy. It is not the thumbnail design.",
+  "type": "object",
+  "required": ["schema_version", "applies_to", "identity", "palette", "lighting", "environment_treatment", "materials",
+               "camera_language", "character_integration", "historical_treatment", "typography_captions", "exclusions"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"enum": ["3.1"]},
+    "applies_to": {"enum": ["film"], "description": "Always the film. A thumbnail has its own design and never sets the film's style."},
+    "identity": {"type": "string", "minLength": 20},
+    "palette": {
+      "type": "object", "required": ["colors", "rules"], "additionalProperties": false,
+      "properties": {
+        "colors": {
+          "type": "array", "minItems": 3,
+          "items": {
+            "type": "object", "required": ["name", "hex", "role"], "additionalProperties": false,
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "hex": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+              "role": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "rules": {"type": "string", "minLength": 10}
+      }
+    },
+    "lighting": {"type": "string", "minLength": 10},
+    "environment_treatment": {"type": "string", "minLength": 10},
+    "materials": {"type": "string", "minLength": 10},
+    "camera_language": {"type": "string", "minLength": 10},
+    "character_integration": {"type": "string", "minLength": 10},
+    "historical_treatment": {"type": "string", "minLength": 10},
+    "typography_captions": {"type": "string", "minLength": 10},
+    "exclusions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}}
+  }
+}

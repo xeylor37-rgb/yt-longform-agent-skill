@@ -1,0 +1,20 @@
+{
+  "_doc": "Scene cast plan (workflow steps 2-6 in yt-longform/SKILL.md). One entry per shot. 'cue' is a word from the narration alignment; times are resolved from align.json, never guessed.",
+  "film": "SEX DIARY - example section: 'Who wrote the Kama Sutra?'",
+  "shots": [
+    { "shot": "S01", "set": "courtyard_dawn", "honesty": "ILLUSTRATIVE FIGURE — NOT A PORTRAIT",
+      "cast": [ { "id": "narrator", "pos": [1.2, 0, 0.8], "pose": "explain", "expr": "explaining", "speaking": true } ],
+      "beats": [ { "cue": "who", "id": "narrator", "expr": "curious", "pose": "think" } ] },
+    { "shot": "S02", "set": "scholar_room_lamp", "honesty": "ARTISTIC RECONSTRUCTION — NOT A PORTRAIT",
+      "cast": [ { "id": "vatsyayana", "pos": [-0.4, 0, -0.6], "pose": "write", "expr": "serious" },
+                { "id": "student", "pos": [1.1, 0, 0.1], "pose": "listen", "expr": "curious", "facing": -1 } ],
+      "beats": [ { "cue": "compiled", "id": "vatsyayana", "pose": "teach", "expr": "explaining" },
+                 { "cue": "earlier", "id": "student", "expr": "surprised" } ] },
+    { "shot": "S03", "set": "palace_court_day", "honesty": "ILLUSTRATIVE FIGURE — NOT A PORTRAIT",
+      "cast": [ { "id": "king", "pos": [0.0, 0, -1.2], "pose": "stand_proud", "expr": "confident" },
+                { "id": "queen", "pos": [1.0, 0, -1.4], "pose": "observe", "expr": "neutral" },
+                { "id": "courtesan", "pos": [-1.3, 0, -0.2], "pose": "present", "expr": "smiling", "facing": -1, "prop": "pothi" } ],
+      "beats": [ { "cue": "arts", "id": "courtesan", "pose": "discuss", "speaking": false } ] }
+  ],
+  "checks": ["max 4 named characters per shot", "narrator has no headphones", "each core character appears only once per shot", "first appearance of each character gets its honesty tag"]
+}

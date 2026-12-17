@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "yt-longform/alignment.schema.json",
+  "title": "Narration alignment",
+  "description": "Where the narration's words or sentences sit in the original audio, with the method and confidence. Times are relative to the start of each narration file.",
+  "type": "object",
+  "required": ["schema_version", "method", "tool", "confidence", "granularity", "files", "segments"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"enum": ["3.1"]},
+    "method": {"enum": ["forced_alignment", "transcription_timestamps", "manual_audio_assisted", "provisional_script"],
+               "description": "In order of preference. provisional_script is an estimate from the script: planning only."},
+    "tool": {"type": "string", "minLength": 1},
+    "confidence": {"enum": ["high", "medium", "low", "provisional"]},
+    "granularity": {"enum": ["word", "phrase", "sentence", "beat"]},
+    "files": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "sha256"], "additionalProperties": false,
+        "properties": {"id": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+      }
+    },
+    "segments": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "file", "start_ms", "end_ms", "text"], "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+          "file": {"type": "string"},
+          "start_ms": {"type": "integer"},
+          "end_ms": {"type": "integer"},
+          "text": {"type": "string", "minLength": 1},
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "object", "required": ["w", "start_ms", "end_ms"], "additionalProperties": false,
+              "properties": {"w": {"type": "string"}, "start_ms": {"type": "integer"}, "end_ms": {"type": "integer"}}
+            }
+          }
+        }
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

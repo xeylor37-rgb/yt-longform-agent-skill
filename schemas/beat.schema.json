@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "yt-longform/beat.schema.json",
+  "title": "Narrative beat",
+  "description": "The smallest storytelling unit: narration > meaning > visual > motion > sound > transition. One primary idea per beat. Length follows the real narration, not a fixed duration.",
+  "type": "object",
+  "required": [
+    "id",
+    "section_id",
+    "kind",
+    "narration_text",
+    "purpose",
+    "key_information",
+    "visual_concept",
+    "focal_point",
+    "environment",
+    "characters",
+    "camera",
+    "motion",
+    "sound",
+    "captions",
+    "transition",
+    "evidence",
+    "honesty",
+    "continuity"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^B[0-9]{3,4}[a-z]?$"
+    },
+    "section_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "kind": {
+      "enum": [
+        "narration",
+        "visual_only"
+      ],
+      "description": "visual_only beats carry no narration and fill a natural pause, the head, the tail or a gap between narration files."
+    },
+    "arc_role": {
+      "enum": [
+        "cold_open",
+        "context_turn",
+        "explanation",
+        "escalation",
+        "complication",
+        "resolution",
+        "reframe",
+        "bridge"
+      ]
+    },
+    "narration_text": {
+      "type": "string",
+      "description": "NARRATOR words exactly as recorded. Empty for visual_only beats."
+    },
+    "alignment_segments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ids of the alignment segments that carry this beat's narration, in order."
+    },
+    "hold_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "visual_only beats only: planned length."
+    },
+    "overlap_intentional": {
+      "type": "boolean"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 10
+    },
+    "key_information": {
+      "type": "string",
+      "minLength": 3
+    },
+    "visual_concept": {
+      "type": "string",
+      "minLength": 10
+    },
+    "focal_point": {
+      "type": "string",
+      "minLength": 3
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Set name; matches an environment anchor's applies_to.environments when anchors are used."
+    },
+    "characters": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "pose",
+          "expression"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "pose": {
+            "type": "string"
+          },
+          "expression": {
+            "type": "string"
+          },
+          "cue": {
+            "type": "string",
+            "description": "The narration word or alignment segment that motivates the action."
+          },
+          "speaking": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "camera": {
+      "type": "string",
+      "minLength": 3
+    },
+    "motion": {
+      "type": "string",
+      "minLength": 3
+    },
+    "sound": {
+      "type": "object",
+      "required": [
+        "ambience",
+        "bgm",
+        "sfx"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ambience": {
+          "type": "string"
+        },
+        "bgm": {
+          "enum": [
+            "none",
+            "enter",
+            "continue",
+            "swell",
+            "change",
+            "duck_deeper",
+            "fade_out",
+            "silence"
+          ]
+        },
+        "sfx": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "event",
+              "trigger"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "event": {
+                "type": "string",
+                "minLength": 2
+              },
+              "trigger": {
+                "type": "string",
+                "minLength": 3,
+                "description": "The visible or narrative cause."
+              },
+              "cue": {
+                "type": "string",
+                "description": "Alignment segment id, or 'visual_start'. Default: visual_start."
+              },
+              "offset_ms": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "captions": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "narration",
+            "none"
+          ]
+        },
+        "on_screen_text": {
+          "type": "string"
+        }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "required": [
+        "type",
+        "duration_ms"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "cut",
+            "dissolve",
+            "dip_to_black",
+            "match_cut",
+            "whip",
+            "none"
+          ]
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim",
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 3
+          },
+          "source": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      }
+    },
+    "honesty": {
+      "enum": [
+        "DOCUMENTED SOURCE",
+        "HISTORICAL RECONSTRUCTION",
+        "ARTISTIC INTERPRETATION",
+        "ILLUSTRATIVE FIGURE — NOT A PORTRAIT",
+        "ARTISTIC RECONSTRUCTION — NOT A PORTRAIT",
+        "MODERN CONTEXT",
+        "none"
+      ]
+    },
+    "continuity": {
+      "type": "object",
+      "required": [
+        "why",
+        "viewer_learns",
+        "from_previous",
+        "question_for_next",
+        "adds_information"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "why": {
+          "type": "string",
+          "minLength": 5
+        },
+        "viewer_learns": {
+          "type": "string",
+          "minLength": 5
+        },
+        "from_previous": {
+          "type": "string",
+          "minLength": 2
+        },
+        "question_for_next": {
+          "type": "string",
+          "minLength": 2
+        },
+        "adds_information": {
+          "type": "boolean",
+          "description": "False means the visual is decoration only: not allowed."
+        }
+      }
+    },
+    "visual_source": {
+      "description": "3.2: where the beat's picture comes from. Asset-first: existing licensed assets before anything custom.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "asset",
+            "asset_with_characters",
+            "characters",
+            "archival",
+            "title_card",
+            "custom_3d"
+          ]
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "description": "ids from assets/asset_manifest.json, in order of use"
+        },
+        "custom_3d_justification": {
+          "type": "string",
+          "description": "Required for custom_3d: why no existing asset can carry this beat."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "schema_version": "3.1",
+  "status": "final",
+  "fps": 30,
+  "alignment": {
+    "method": "transcription_timestamps",
+    "confidence": "medium",
+    "granularity": "sentence"
+  },
+  "head_ms": 0,
+  "tail_ms": 1500,
+  "film_duration_ms": 29500,
+  "total_frames": 885,
+  "narration": [
+    {
+      "file": "narration_01",
+      "sha256": "1190bf99383c17b58deef71a960a67df148b6c1298c26becac34b6220707f1f6",
+      "film_offset_ms": 2000,
+      "duration_ms": 26000,
+      "film_end_ms": 28000
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "B001",
+      "kind": "visual_only",
+      "file": null,
+      "audio_start_ms": null,
+      "audio_end_ms": null,
+      "speech_ms": 0,
+      "pause_after_ms": 0,
+      "visual_start_frame": 0,
+      "visual_end_frame": 60,
+      "visual_start_ms": 0,
+      "visual_end_ms": 2000,
+      "transition": {
+        "type": "dissolve",
+        "duration_ms": 500
+      },
+      "captions": [],
+      "bgm": "enter",
+      "sfx": []
+    },
+    {
+      "beat_id": "B002",
+      "kind": "narration",
+      "file": "narration_01",
+      "audio_start_ms": 2300,
+      "audio_end_ms": 8600,
+      "speech_ms": 5900,
+      "pause_after_ms": 800,
+      "visual_start_frame": 60,
+      "visual_end_frame": 270,
+      "visual_start_ms": 2000,
+      "visual_end_ms": 9000,
+      "transition": {
+        "type": "cut",
+        "duration_ms": 0
+      },
+      "captions": [
+        {
+          "id": "B002-C01",
+          "start_ms": 2300,
+          "end_ms": 5100,
+          "text": "Most people know the Kama Sutra by its reputation.",
+          "timing": "segment"
+        },
+        {
+          "id": "B002-C02",
+          "start_ms": 5500,
+          "end_ms": 8600,
+          "text": "Very few know that most of it is not about sex at all.",
+          "timing": "segment"
+        }
+      ],
+      "bgm": "continue",
+      "sfx": []
+    },
+    {
+      "beat_id": "B003",
+      "kind": "narration",
+      "file": "narration_01",
+      "audio_start_ms": 9400,
+      "audio_end_ms": 15400,
+      "speech_ms": 6000,
+      "pause_after_ms": 700,
+      "visual_start_frame": 270,
+      "visual_end_frame": 473,
+      "visual_start_ms": 9000,
+      "visual_end_ms": 15767,
+      "transition": {
+        "type": "cut",
+        "duration_ms": 0
+      },
+      "captions": [
+        {
+          "id": "B003-C01",
+          "start_ms": 9400,
+          "end_ms": 13106,
+          "text": "It is a guide to living well: friendship, money, the household,",
+          "timing": "interpolated"
+        },
+        {
+          "id": "B003-C02",
+          "start_ms": 13106,
+          "end_ms": 15400,
+          "text": "the arts and the craft of conversation.",
+          "timing": "interpolated"
+        }
+      ],
+      "bgm": "continue",
+      "sfx": []
+    },
+    {
+      "beat_id": "B004",
+      "kind": "narration",
+      "file": "narration_01",
+      "audio_start_ms": 16100,
+      "audio_end_ms": 19200,
+      "speech_ms": 3100,
+      "pause_after_ms": 2200,
+      "visual_start_frame": 473,
+      "visual_end_frame": 597,
+      "visual_start_ms": 15767,
+      "visual_end_ms": 19900,
+      "transition": {
+        "type": "dip_to_black",
+        "duration_ms": 600
+      },
+      "captions": [
+        {
+          "id": "B004-C01",
+          "start_ms": 16100,
+          "end_ms": 19200,
+          "text": "To understand why, you have to meet the man who compiled it.",
+          "timing": "segment"
+        }
+      ],
+      "bgm": "change",
+      "sfx": [
+        {
+          "id": "SFX01",
+          "at_ms": 15967,
+          "event": "lamp flame flutter",
+          "trigger": "the oil lamp on the desk flares as the shot opens"
+        }
+      ]
+    },
+    {
+      "beat_id": "B005",
+      "kind": "visual_only",
+      "file": null,
+      "audio_start_ms": null,
+      "audio_end_ms": null,
+      "speech_ms": 0,
+      "pause_after_ms": 0,
+      "visual_start_frame": 597,
+      "visual_end_frame": 621,
+      "visual_start_ms": 19900,
+      "visual_end_ms": 20700,
+      "transition": {
+        "type": "cut",
+        "duration_ms": 0
+      },
+      "captions": [],
+      "bgm": "continue",
+      "sfx": []
+    },
+    {
+      "beat_id": "B006",
+      "kind": "narration",
+      "file": "narration_01",
+      "audio_start_ms": 21400,
+      "audio_end_ms": 27800,
+      "speech_ms": 6100,
+      "pause_after_ms": 1700,
+      "visual_start_frame": 621,
+      "visual_end_frame": 885,
+      "visual_start_ms": 20700,
+      "visual_end_ms": 29500,
+      "transition": {
+        "type": "cut",
+        "duration_ms": 0
+      },
+      "captions": [
+        {
+          "id": "B006-C01",
+          "start_ms": 21400,
+          "end_ms": 26100,
+          "text": "His name was Vātsyāyana, and he was not the first to write on the subject.",
+          "timing": "segment"
+        },
+        {
+          "id": "B006-C02",
+          "start_ms": 26400,
+          "end_ms": 27800,
+          "text": "He says so himself.",
+          "timing": "segment"
+        }
+      ],
+      "bgm": "continue",
+      "sfx": [
+        {
+          "id": "SFX02",
+          "at_ms": 26400,
+          "event": "palm-leaf page turn",
+          "trigger": "Vātsyāyana turns a leaf as he cites earlier authors"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Captions are timed per sentence from the alignment, not per word.",
+    "2 caption chunk(s) split from a longer segment have interpolated (not measured) times."
+  ]
+}

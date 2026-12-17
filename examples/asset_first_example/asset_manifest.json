@@ -1,0 +1,71 @@
+{
+  "_doc": "EXAMPLE DATA: the format of assets/asset_manifest.json. Entries are 'planned' (no files). Real entries are written by scripts/asset_fetch.py.",
+  "schema_version": "3.2",
+  "policy": {
+    "allow_share_alike": false
+  },
+  "assets": [
+    {
+      "id": "temple_carving_jaisalmer",
+      "kind": "image",
+      "provider": "openverse",
+      "provider_id": "<openverse image id>",
+      "title": "Jaisalmer, India, Jaisalmer Fort, Jain Temple, Carvings",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=105517011",
+      "download_url": null,
+      "creator": "Vyacheslav Argenberg",
+      "license": {
+        "raw": "CC BY 4.0",
+        "id": "CC BY 4.0",
+        "category": "allowed",
+        "attribution_required": true,
+        "share_alike": false,
+        "reason": "attribution required",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "“Jaisalmer, India, Jaisalmer Fort, Jain Temple, Carvings” by Vyacheslav Argenberg, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), via Openverse: https://commons.wikimedia.org/w/index.php?curid=105517011",
+      "retrieved_at": null,
+      "status": "planned",
+      "raw_path": null,
+      "sha256": null,
+      "bytes": null,
+      "width": null,
+      "height": null,
+      "duration_ms": null,
+      "optimized_path": null,
+      "optimized_sha256": null,
+      "notes": "EXAMPLE: planned, not downloaded"
+    },
+    {
+      "id": "sandstone_blocks",
+      "kind": "texture",
+      "provider": "polyhaven",
+      "provider_id": "sandstone_blocks_05",
+      "title": "Sandstone Blocks 05",
+      "source_url": "https://polyhaven.com/a/sandstone_blocks_05",
+      "download_url": null,
+      "creator": "Rob Tuytel",
+      "license": {
+        "raw": "CC0",
+        "id": "CC0",
+        "category": "allowed",
+        "attribution_required": false,
+        "share_alike": false,
+        "reason": "no rights reserved (credit still recorded)",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "attribution": "“Sandstone Blocks 05” by Rob Tuytel, CC0 (https://creativecommons.org/publicdomain/zero/1.0/), via Poly Haven: https://polyhaven.com/a/sandstone_blocks_05",
+      "retrieved_at": null,
+      "status": "planned",
+      "raw_path": null,
+      "sha256": null,
+      "bytes": null,
+      "width": null,
+      "height": null,
+      "duration_ms": null,
+      "optimized_path": null,
+      "optimized_sha256": null,
+      "notes": "EXAMPLE: courtyard floor for the custom set"
+    }
+  ]
+}

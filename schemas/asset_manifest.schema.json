@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "yt-longform/asset_manifest.schema.json",
+  "title": "yt-longform asset manifest (3.2)",
+  "description": "Every downloaded or supplied asset with its source, licence, attribution and hashes. Written by scripts/asset_fetch.py and scripts/asset_optimize.py.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "assets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "3.2"
+      ]
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allow_share_alike": {
+          "type": "boolean"
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "provider",
+          "title",
+          "source_url",
+          "creator",
+          "license",
+          "attribution",
+          "status",
+          "raw_path",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "kind": {
+            "enum": [
+              "image",
+              "video",
+              "audio",
+              "hdri",
+              "texture",
+              "model",
+              "other"
+            ]
+          },
+          "provider": {
+            "enum": [
+              "commons",
+              "openverse",
+              "polyhaven",
+              "local"
+            ]
+          },
+          "provider_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string",
+            "description": "the asset's page, for verification and credit"
+          },
+          "download_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "creator": {
+            "type": "string"
+          },
+          "license": {
+            "type": "object",
+            "required": [
+              "raw",
+              "id",
+              "category",
+              "attribution_required",
+              "share_alike"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "raw": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "category": {
+                "enum": [
+                  "allowed",
+                  "conditional",
+                  "rejected"
+                ]
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "attribution_required": {
+                "type": "boolean"
+              },
+              "share_alike": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          },
+          "attribution": {
+            "type": "string",
+            "description": "the credit line, as it appears in ATTRIBUTION.md and the video description"
+          },
+          "retrieved_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "downloaded",
+              "optimized",
+              "rejected"
+            ]
+          },
+          "raw_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "as downloaded or supplied; never modified"
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "width": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "height": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "duration_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "optimized_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "optimized_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "owner_confirmed_rights": {
+            "type": "boolean",
+            "description": "local assets only: the owner confirmed they may be used"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

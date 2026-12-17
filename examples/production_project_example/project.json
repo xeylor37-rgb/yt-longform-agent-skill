@@ -1,0 +1,33 @@
+{
+  "_doc": "EXAMPLE DATA: synthetic timings for a 26-second narration that is not bundled. It shows the format; it is not a real production.",
+  "schema_version": "3.1",
+  "title": "Example: who wrote the Kama Sutra?",
+  "fps": 30,
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "features": {
+    "visual_anchor": true,
+    "beats": true,
+    "vo_first_timeline": true
+  },
+  "narration": {
+    "policy": "original_only",
+    "files": [
+      {
+        "id": "narration_01",
+        "path": "audio/narration_original.wav",
+        "sha256": "1190bf99383c17b58deef71a960a67df148b6c1298c26becac34b6220707f1f6",
+        "source": "original_recording"
+      }
+    ]
+  },
+  "timeline": {
+    "head_ms": 0,
+    "tail_ms": 1500
+  },
+  "captions": {
+    "max_chars": 84
+  }
+}

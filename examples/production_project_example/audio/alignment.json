@@ -1,0 +1,58 @@
+{
+  "_doc": "EXAMPLE DATA: synthetic timings for a 26-second narration that is not bundled. It shows the format; it is not a real production.",
+  "schema_version": "3.1",
+  "method": "transcription_timestamps",
+  "tool": "example (synthetic)",
+  "confidence": "medium",
+  "granularity": "sentence",
+  "files": [
+    {
+      "id": "narration_01",
+      "sha256": "1190bf99383c17b58deef71a960a67df148b6c1298c26becac34b6220707f1f6"
+    }
+  ],
+  "segments": [
+    {
+      "id": "A001",
+      "file": "narration_01",
+      "start_ms": 300,
+      "end_ms": 3100,
+      "text": "Most people know the Kama Sutra by its reputation."
+    },
+    {
+      "id": "A002",
+      "file": "narration_01",
+      "start_ms": 3500,
+      "end_ms": 6600,
+      "text": "Very few know that most of it is not about sex at all."
+    },
+    {
+      "id": "A003",
+      "file": "narration_01",
+      "start_ms": 7400,
+      "end_ms": 13400,
+      "text": "It is a guide to living well: friendship, money, the household, the arts and the craft of conversation."
+    },
+    {
+      "id": "A004",
+      "file": "narration_01",
+      "start_ms": 14100,
+      "end_ms": 17200,
+      "text": "To understand why, you have to meet the man who compiled it."
+    },
+    {
+      "id": "A005",
+      "file": "narration_01",
+      "start_ms": 19400,
+      "end_ms": 24100,
+      "text": "His name was Vātsyāyana, and he was not the first to write on the subject."
+    },
+    {
+      "id": "A006",
+      "file": "narration_01",
+      "start_ms": 24400,
+      "end_ms": 25800,
+      "text": "He says so himself."
+    }
+  ]
+}

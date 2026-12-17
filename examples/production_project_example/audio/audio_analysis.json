@@ -1,0 +1,77 @@
+{
+  "_doc": "EXAMPLE DATA: synthetic timings for a 26-second narration that is not bundled. It shows the format; it is not a real production.",
+  "schema_version": "3.1",
+  "files": [
+    {
+      "id": "narration_01",
+      "path": "audio/narration_original.wav",
+      "sha256": "1190bf99383c17b58deef71a960a67df148b6c1298c26becac34b6220707f1f6",
+      "size_bytes": 2496044,
+      "container": "wav",
+      "codec": "pcm_s16le",
+      "duration_ms": 26000,
+      "sample_rate": 48000,
+      "channels": 1,
+      "bit_depth": 16,
+      "integrated_lufs": -19.2,
+      "loudness_range_lu": 4.1,
+      "true_peak_dbtp": -3.0,
+      "peak_dbfs": -3.2,
+      "silences": [
+        {
+          "start_ms": 0,
+          "end_ms": 300
+        },
+        {
+          "start_ms": 3100,
+          "end_ms": 3500
+        },
+        {
+          "start_ms": 6600,
+          "end_ms": 7400
+        },
+        {
+          "start_ms": 13400,
+          "end_ms": 14100
+        },
+        {
+          "start_ms": 17200,
+          "end_ms": 19400
+        },
+        {
+          "start_ms": 25800,
+          "end_ms": 26000
+        }
+      ],
+      "speech_regions": [
+        {
+          "start_ms": 300,
+          "end_ms": 3100
+        },
+        {
+          "start_ms": 3500,
+          "end_ms": 6600
+        },
+        {
+          "start_ms": 7400,
+          "end_ms": 13400
+        },
+        {
+          "start_ms": 14100,
+          "end_ms": 17200
+        },
+        {
+          "start_ms": 19400,
+          "end_ms": 25800
+        }
+      ],
+      "speech_detection": "complement of ffmpeg silencedetect (-40 dB, 0.35 s); not a speech classifier",
+      "unchanged_after_analysis": true
+    }
+  ],
+  "tools": {
+    "ffprobe": "example",
+    "ffmpeg": "example"
+  },
+  "analysed_at": "2026-12-17T00:00:00+06:00"
+}

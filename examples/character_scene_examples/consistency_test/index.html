@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SEX DIARY — character consistency test</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><canvas id="gl" width="1920" height="1080"></canvas><canvas id="ov" width="1920" height="1080"></canvas>
+<script type="module">
+// Lemo-Opuscar page. Timeline (seconds):
+//  0–4  cast line-up (2D, all 14)      4–8  expression sheet (Narrator + Queen, 10 each)
+//  8–12 pose sheet (7 poses, varied cast)   12–20 2D-in-3D courtyard: same characters lit, shadowed, occluded, camera moving
+import * as THREE from 'three';
+import { drawCharacter, EXPRESSIONS, W, H } from './rig/chibi_rig.js';
+import { CAST, CORE, SUPPORT } from './rig/cast.js';
+import { ChibiActor } from './rig/three_actor.js';
+const ov = document.getElementById('ov'), o = ov.getContext('2d'), gl = document.getElementById('gl');
+const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; const tc = tmp.getContext('2d');
+const put = (id, st, x, y, s) => { drawCharacter(tc, id, st); o.drawImage(tmp, x - W * s / 2, y - H * s, W * s, H * s); };
+const label = (txt, x, y, size = 22, col = '#3A2A1A') => { o.font = `600 ${size}px Georgia, serif`; o.fillStyle = col; o.textAlign = 'center'; o.fillText(txt, x, y); };
+const paper = () => { const g = o.createLinearGradient(0, 0, 0, 1080); g.addColorStop(0, '#F4E9D3'); g.addColorStop(1, '#E6D3AE'); o.fillStyle = g; o.fillRect(0, 0, 1920, 1080); };
+
+// ---------- 3D set (procedural, no external assets) ----------
+const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1920, 1080, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#E9B977'); scene.fog = new THREE.Fog('#E9B977', 14, 34);
+const cam = new THREE.PerspectiveCamera(32, 16 / 9, 0.1, 100);
+scene.add(new THREE.HemisphereLight('#FFE7C2', '#6B4A2E', 0.9));
+const sun = new THREE.DirectionalLight('#FFD9A0', 2.6); sun.position.set(-6, 9, 5); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 30 }); sun.shadow.bias = -0.0004; scene.add(sun);
+const stone = new THREE.MeshStandardMaterial({ color: '#C9A57A', roughness: 0.9 }), dark = new THREE.MeshStandardMaterial({ color: '#8E6A46', roughness: 0.85 });
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: '#B98E62', roughness: 0.95 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+for (let i = -3; i <= 3; i++) for (const zz of [-4.2]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 3.6, 16), stone); c.position.set(i * 2.1, 1.8, zz); c.castShadow = c.receiveShadow = true; scene.add(c);
+  const cap = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.25, 0.8), dark); cap.position.set(i * 2.1, 3.7, zz); cap.castShadow = true; scene.add(cap); }
+const wall = new THREE.Mesh(new THREE.BoxGeometry(18, 4.2, 0.4), stone); wall.position.set(0, 2.1, -5.4); wall.receiveShadow = true; scene.add(wall);
+const beam = new THREE.Mesh(new THREE.BoxGeometry(15, 0.4, 0.9), dark); beam.position.set(0, 4, -4.2); beam.castShadow = true; scene.add(beam);
+const fg = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 4, 16), stone); fg.position.set(2.4, 2, 2.2); fg.castShadow = fg.receiveShadow = true; scene.add(fg);   // foreground occluder
+const desk = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.32, 0.5), dark); desk.position.set(-2.35, 0.16, -0.15); desk.castShadow = desk.receiveShadow = true; scene.add(desk);
+const actors = {
+  narrator: new ChibiActor(scene, 'narrator'), vatsyayana: new ChibiActor(scene, 'vatsyayana'),
+  student: new ChibiActor(scene, 'student'), king: new ChibiActor(scene, 'king'), queen: new ChibiActor(scene, 'queen'),
+};
+const keyDir = new THREE.Vector3().subVectors(new THREE.Vector3(), sun.position).normalize(), tint = new THREE.Color('#FFF1DE');
+
+window.DUR = 20; window.READY = false;
+window.render = (t) => {
+  o.clearRect(0, 0, 1920, 1080);
+  if (t < 4) {
+    gl.style.visibility = 'hidden'; paper(); label('SEX DIARY — cast line-up (rig render, same construction for all)', 960, 56, 30);
+    const ids = [...CORE, ...SUPPORT];
+    ids.forEach((id, i) => { const row = i < 7 ? 0 : 1, col = i % 7, x = 160 + col * 266, y = row ? 1000 : 520;
+      put(id, { t, pose: 'idle', speaking: false }, x, y - 30, 0.66); label(CAST[id].name, x, y - 2, 20); });
+  } else if (t < 8) {
+    gl.style.visibility = 'hidden'; paper(); label('Expressions — one face construction (Narrator / Chief Queen)', 960, 56, 30);
+    Object.keys(EXPRESSIONS).forEach((e, i) => { const x = 110 + i * 190;
+      put('narrator', { expr: e, pose: e === 'thinking' ? 'think' : 'idle', t: 0.3 }, x, 500, 0.6); label(e, x, 530, 21);
+      put('queen', { expr: e, pose: e === 'thinking' ? 'think' : 'idle', t: 0.3 }, x, 990, 0.6); });
+  } else if (t < 12) {
+    gl.style.visibility = 'hidden'; paper(); label('Poses and actions — each character has its own timing', 960, 56, 30);
+    const set = [['vatsyayana', 'write', 'serious'], ['pandit', 'read_stand', 'serious'], ['student', 'walk', 'curious'], ['narrator', 'explain', 'explaining'],
+      ['householder', 'listen', 'neutral'], ['courtesan', 'discuss', 'smiling'], ['jyotishi', 'present', 'thinking'], ['king', 'stand_proud', 'confident'],
+      ['vaidya', 'present', 'neutral'], ['sakhi', 'greet', 'happy'], ['pati', 'listen_stand', 'concerned'], ['patni', 'point', 'explaining'], ['sakha', 'teach', 'happy'], ['queen', 'observe', 'neutral']];
+    set.forEach(([id, p, e], i) => { const row = i < 7 ? 0 : 1, col = i % 7, x = 160 + col * 266, y = row ? 1000 : 520;
+      put(id, { pose: p, expr: e, t: t - 8 + i * 0.37 }, x, y - 30, 0.62); label(p.replace('_', ' '), x, y - 2, 20); });
+  } else {
+    gl.style.visibility = 'visible';
+    const u = (t - 12) / 8, ang = -0.35 + 0.55 * u;
+    cam.position.set(Math.sin(ang) * 9.5, 2.4 - 0.6 * u, Math.cos(ang) * 9.5); cam.lookAt(0, 0.9, -0.6); cam.updateMatrixWorld();
+    const env = { camera: cam, keyDir, tint, ambient: 0.55 }, tt = t;
+    actors.narrator.update({ pos: [1.2, 0, 0.8], pose: 'explain', expr: 'explaining', speaking: true, t: tt }, env);
+    actors.vatsyayana.update({ pos: [-2.6, 0, -0.75], pose: 'write', expr: 'serious', t: tt }, env);
+    actors.student.update({ pos: [-4.5 + 1.6 * u, 0, 0.6], pose: 'walk', expr: 'curious', t: tt, phase: tt * 2.1 }, env);
+    actors.king.update({ pos: [3.4, 0, -2.2], pose: 'stand_proud', expr: 'confident', t: tt }, env);
+    actors.queen.update({ pos: [4.4, 0, -2.6], pose: 'observe', expr: 'neutral', t: tt, facing: -1 }, env);
+    renderer.render(scene, cam);
+    o.font = '600 26px Georgia, serif'; o.fillStyle = 'rgba(20,12,6,.75)'; o.fillRect(40, 980, 880, 56); o.fillStyle = '#F4E9D3'; o.textAlign = 'left';
+    o.fillText('2D-in-3D test · ILLUSTRATIVE FIGURES — NOT PORTRAITS', 60, 1017);
+  }
+};
+window.render(0); window.READY = true;
+</script></body></html>
